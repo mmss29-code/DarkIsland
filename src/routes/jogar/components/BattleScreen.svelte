@@ -93,14 +93,9 @@
 			class:attacking={playerAttackFx}
 			class:attack-animation-slash={playerAttackFx && activeAttack.animation === 'slash'}
 			class:attack-animation-thrust={playerAttackFx && activeAttack.animation === 'thrust'}
-			class:attack-animation-burst={playerAttackFx && activeAttack.animation === 'burst'}
 			class:attack-animation-spin={playerAttackFx && activeAttack.animation === 'spin'}
 			class:attack-animation-beam={playerAttackFx && activeAttack.animation === 'beam'}
 			class:element-fire={playerAttackFx && activeAttack.effect === 'fire'}
-			class:element-electricity={playerAttackFx && activeAttack.effect === 'electricity'}
-			class:element-ice={playerAttackFx && activeAttack.effect === 'ice'}
-			class:element-energy={playerAttackFx && activeAttack.effect === 'energy'}
-			class:element-magic={playerAttackFx && activeAttack.effect === 'magic'}
 			class:combo-followup={playerAttackFx && comboFollowupFx}
 			class:critical-hit={criticalFx}
 			class:enemy-critical={enemyCriticalFx}

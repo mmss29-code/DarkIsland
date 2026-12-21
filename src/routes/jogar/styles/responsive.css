@@ -10,7 +10,7 @@
 	.journey-card { max-width: 540px; }
 	.phase-preview { height: 105px; }
 	.phase-requirements li { grid-template-columns: 18px minmax(0, 1fr) auto; }
-	.boat-stage, .journey-shop, .relic-event {
+	.boat-stage, .journey-shop {
 		width: 100%;
 		max-height: 94vh;
 		padding: 1rem;
@@ -24,17 +24,7 @@
 	.shop-footer { bottom: -1rem; margin: 1rem -1rem -1rem; padding: 0.8rem 1rem; }
 	.shop-footer p { font-size: 0.78rem; }
 	.continue-journey { min-width: 0; padding: 0.65rem 0.8rem; font-size: 0.78rem; }
-	.altar-stage { height: 340px; }
-	.relic-socket { width: 46%; min-height: 64px; padding: 0.3rem; }
-	.relic-socket:nth-child(1) { left: 1%; top: 53%; }
-	.relic-socket:nth-child(2) { right: 1%; left: auto; top: 53%; }
-	.relic-socket:nth-child(3) { left: 1%; top: 77%; }
-	.relic-socket:nth-child(4) { right: 1%; left: auto; top: 77%; }
-	.relic-socket strong { font-size: 0.65rem; }
-	.relic-socket small { font-size: 0.57rem; }
-	.boat-compartments, .event-relic-inventory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.event-relic-card { min-height: 88px; padding: 0.55rem; }
-	.cabin-illustration { height: 190px; }
+	.boat-compartments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.fighters { gap: 0.5rem; }
 	.character-stage { width: min(100%, 125px); height: 145px; }
 	.battle-header-meta { flex-direction: row; align-items: center; gap: 0.35rem 0.65rem; }
@@ -86,85 +76,7 @@
 	.combo-banner { top: 30%; }
 }
 @media (prefers-reduced-motion: reduce) {
-	.altar-energy span,
-	.battle.finisher-active .character-art,
-	.boat-compartment.charged,
-	.boat-compartment.filled,
-	.boat-stage,
-	.character-stage.hit,
-	.combo-banner,
-	.critical-banner,
-	.damage-number,
-	.defeat-overlay,
-	.enemy-avatar,
-	.enemy-avatar .enemy-aura,
-	.enemy-avatar .enemy-claw,
-	.enemy-avatar .enemy-feature,
-	.enemy-avatar .enemy-head,
-	.enemy-avatar.boss-defeated,
-	.enemy-avatar.defeated,
-	.escape-animation,
-	.escape-animation svg,
-	.fighter.attack-animation-beam,
-	.fighter.attack-animation-burst,
-	.fighter.attack-animation-slash,
-	.fighter.attack-animation-spin,
-	.fighter.attack-animation-thrust,
-	.fighter.attack-quick,
-	.fighter.attack-quick .hero-sword-arm.weapon-swing,
-	.fighter.attack-special,
-	.fighter.attack-special .hero-sword-arm.weapon-swing,
-	.fighter.attack-strong,
-	.fighter.attack-strong .hero-sword-arm.weapon-swing,
-	.fighter.attacking,
-	.fighter.attacking .player-avatar::after,
-	.fighter.attacking .player-avatar::before,
-	.fighter.critical-hit .player-avatar,
-	.fighter.enemy-attacking,
-	.fighter.enemy-attacking .enemy-claw,
-	.fighter.enemy-attacking .enemy-feature,
-	.fighter.enemy-attacking .enemy-head,
-	.finisher-overlay,
-	.finisher-overlay::before,
-	.finisher-particles span,
-	.finisher-sigil,
-	.game-feedback,
-	.hero-armor,
-	.hero-cape,
-	.hero-head,
-	.hero-sword-arm,
-	.hero-sword-arm.weapon-swing,
-	.hero-torso,
-	.journey-panel-enter,
-	.journey-shop,
-	.map-layout.journey-exiting,
-	.map-point.newly-unlocked,
-	.phase-intro,
-	.phase-intro .phase-icon,
-	.phase-intro h2,
-	.phase-intro-caption,
-	.phase-intro-kicker,
-	.phase-intro-name,
-	.phase-overlay.mini-boss-clear::before,
-	.phase-unlock-notice,
-	.player-avatar,
-	.player-avatar.defeated,
-	.relic-event,
-	.relic-socket.charged,
-	.relic-socket.filled,
-	.result-box.boss-victory::before,
-	.result-box.player-defeat::before,
-	.shop-balance.shop-score-anim,
-	.shop-card.purchased,
-	.shop-notice,
-	.start-journey.starting,
-	:global(.fighter.attack-special .player-avatar::after),
-	:global(.fighter.attack-special .player-avatar::before) {
-		animation: none;
-	}
 	.boat-compartment:not(:disabled):hover,
-	.event-relic-card.selected,
-	.relic-socket:not(:disabled):hover,
 	.shop-balance.shop-score-anim {
 		transform: none;
 	}

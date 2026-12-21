@@ -1,29 +1,18 @@
 // Tipos compartilhados: definem ataques, personagens, itens da loja e requisitos de fases.
 export type AttackKind = 'common' | 'special' | 'exclusive';
-export type ElementalEffect = 'physical' | 'fire' | 'electricity' | 'ice' | 'energy' | 'magic';
-export type AttackAnimation = 'slash' | 'thrust' | 'burst' | 'spin' | 'beam';
-export type AttackSound =
-	| 'slash'
-	| 'impact'
-	| 'fire'
-	| 'electricity'
-	| 'ice'
-	| 'energy'
-	| 'magic'
-	| 'critical';
+export type ElementalEffect = 'physical' | 'fire';
+export type AttackAnimation = 'slash' | 'thrust' | 'spin' | 'beam';
 export type ComboLevel = 'basic' | 'advanced';
 export type CombatAttack = {
 	id: string;
-	name: string;
 	kind: AttackKind;
 	damage: number;
 	speed: number;
 	range: number;
 	effect: ElementalEffect;
 	animation: AttackAnimation;
-	sound: AttackSound;
 };
-export type ComboDefinition = { id: string; name: string; level: ComboLevel; attackIds: string[] };
+export type ComboDefinition = { name: string; level: ComboLevel; attackIds: string[] };
 export type CombatStats = {
 	power: number;
 	defense: number;
@@ -34,9 +23,7 @@ export type CombatStats = {
 export type HeroProfile = CombatStats & {
 	name: string;
 	maxHp: number;
-	finisherName: string;
 	finisherEffect: Exclude<ElementalEffect, 'physical'>;
-	finisherSound: AttackSound;
 };
 export type ShopCategory = 'healing' | 'damage' | 'health' | 'defense';
 export type ShopItemId = 'healing' | 'damage' | 'health' | 'reinforcedArmor1' | 'reinforcedArmor2';
@@ -49,21 +36,18 @@ export type ShopItem = {
 	id: ShopItemId;
 	category: ShopCategory;
 	name: Record<'pt' | 'en', string>;
-	description: Record<'pt' | 'en', string>;
 	icon: string;
 	basePrice: number;
-	priceMultiplier: number;
 	maxLevel: number | null;
 	effect: ShopEffect;
 };
 export type PhaseRequirement = {
 	label: string;
 	complete: boolean;
-	kind: 'phase' | 'relic' | 'event';
+	kind: 'phase' | 'relic';
 };
 
-export const characterIds = ['brasa', 'tempestade', 'glacial'] as const;
-export type CharacterId = (typeof characterIds)[number];
+export type CharacterId = 'brasa';
 
 // Quantidade de cura disponível por fase; fases fora da tabela usam o valor da última fase.
 const HEALING_AMOUNTS = [0, 40, 50, 75, 85] as const;

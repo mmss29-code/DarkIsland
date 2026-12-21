@@ -71,7 +71,6 @@
 	border-color: #d5ffe6;
 	box-shadow: 0 0 16px rgba(96, 255, 177, 0.58), 0 3px 8px #05050b;
 }
-.map-point.newly-unlocked { animation: phase-unlocked-pulse 1.25s ease-in-out infinite; }
 .map-point-lock {
 	position: absolute;
 	right: -5px;
@@ -161,18 +160,6 @@
 	stroke-width: 2.5;
 	filter: drop-shadow(0 3px 5px #000);
 }
-.phase-unlock-notice {
-	margin: 0 0 0.85rem;
-	padding: 0.55rem 0.65rem;
-	border: 1px solid rgba(142, 255, 189, 0.5);
-	border-radius: 8px;
-	color: #d5ffe6;
-	background: rgba(43, 117, 77, 0.24);
-	font-size: 0.75rem;
-	font-weight: 800;
-	line-height: 1.4;
-	animation: unlock-notice-enter 0.35s ease-out both;
-}
 .phase-heading { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.2rem; }
 .phase-number {
 	flex: 0 0 48px;
@@ -261,7 +248,7 @@
 	color: #f3cf96;
 	font-size: 0.78rem;
 }
-.requirement-icon.requirement-event, .requirement-icon.requirement-relic { color: #ceb5ff; }
+.requirement-icon.requirement-relic { color: #ceb5ff; }
 .requirement-complete .requirement-icon { color: #8ce4ad; font-weight: 900; }
 .requirement-label { min-width: 0; }
 .phase-requirements li strong { color: #f0bcb2; font-size: 0.6rem; text-align: right; }
