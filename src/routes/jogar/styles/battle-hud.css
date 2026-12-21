@@ -22,12 +22,6 @@
 	background: #71d7f0;
 	box-shadow: 0 0 9px rgba(113, 215, 240, 0.7);
 }
-.special-attack:not(:disabled) {
-	border-color: rgba(167, 234, 255, 0.8);
-	color: #ecfbff;
-	background: linear-gradient(135deg, rgba(56, 112, 151, 0.9), rgba(92, 70, 153, 0.9));
-}
-.special-attack:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; transform: none; }
 .enemy-rank {
 	margin: 0.65rem 0-0.55rem;
 	color: #d5c9ff;
@@ -90,7 +84,7 @@
 	box-shadow: 0 0 28px rgba(255, 207, 102, 0.6);
 	animation: combo-pop 0.65s ease-out both;
 }
-.damage-number, .event-heading h1, .shop-header h1 {
+.damage-number, .shop-header h1 {
 	font-family: Cinzel, serif;
 	font-size: clamp(1.8rem, 4vw, 3rem);
 }

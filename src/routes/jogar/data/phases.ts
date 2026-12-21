@@ -32,32 +32,16 @@ export const phases = [
 
 export const phaseRewards = [
 	{
-		name: { pt: 'Bateria principal', en: 'Main battery' },
-		description: {
-			pt: 'Objeto do barco conquistado na Fase 1.',
-			en: 'Boat component conquered in Phase 1.'
-		}
+		name: { pt: 'Bateria principal', en: 'Main battery' }
 	},
 	{
-		name: { pt: 'Módulo de navegação', en: 'Navigation module' },
-		description: {
-			pt: 'Objeto do barco conquistado na Fase 2.',
-			en: 'Boat component conquered in Phase 2.'
-		}
+		name: { pt: 'Módulo de navegação', en: 'Navigation module' }
 	},
 	{
-		name: { pt: 'Ignição', en: 'Ignition' },
-		description: {
-			pt: 'Objeto do barco conquistado na Fase 3.',
-			en: 'Boat component conquered in Phase 3.'
-		}
+		name: { pt: 'Ignição', en: 'Ignition' }
 	},
 	{
-		name: { pt: 'Controle de propulsão do barco', en: 'Boat propulsion control' },
-		description: {
-			pt: 'Objeto do barco conquistado na Fase 4.',
-			en: 'Boat component conquered in Phase 4.'
-		}
+		name: { pt: 'Controle de propulsão do barco', en: 'Boat propulsion control' }
 	}
 ];
 

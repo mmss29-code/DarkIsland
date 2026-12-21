@@ -49,21 +49,18 @@ export function getPhaseRequirements(
 			}
 		];
 	}
-	if (phase === 5) {
-		return [
-			{
-				label: translationsForLanguage.phaseRequirement(4),
-				complete: completedPhases.has(4),
-				kind: 'phase'
-			},
-			{
-				label: translationsForLanguage.phaseFiveRelicsRequirement,
-				complete: relics.size === phaseRewards.length,
-				kind: 'relic'
-			}
-		];
-	}
-	return [];
+	return [
+		{
+			label: translationsForLanguage.phaseRequirement(4),
+			complete: completedPhases.has(4),
+			kind: 'phase'
+		},
+		{
+			label: translationsForLanguage.phaseFiveRelicsRequirement,
+			complete: relics.size === phaseRewards.length,
+			kind: 'relic'
+		}
+	];
 }
 
 export function effectLabel(
@@ -101,8 +98,6 @@ export function getPlayerMaxHp(
 
 export function enemyMaxHp(phase: number, difficultyLevel: number) {
 	// Seleciona a base por fase e aplica o crescimento percentual da dificuldade.
-	const miniBossBase = [95, 125, 160][phase - 1] ?? 210;
-	const bossBase = 230;
-	const baseHealth = phase === 4 ? bossBase : miniBossBase;
+	const baseHealth = [95, 125, 160, 230][phase - 1];
 	return Math.round(baseHealth * (1 + (difficultyLevel - 1) * 0.055));
 }

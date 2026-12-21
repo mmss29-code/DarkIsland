@@ -39,7 +39,6 @@
 	box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
 	transition: box-shadow 0.25s, transform 0.25s, background 0.25s;
 }
-.game-button:first-child { background: transparent; }
 .game-button:hover {
 	box-shadow: 0 0 22px 5px rgba(215, 220, 230, 0.75);
 	transform: translateY(-2px);
