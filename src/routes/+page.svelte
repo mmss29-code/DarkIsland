@@ -40,7 +40,9 @@
 	</div>
 	<section class="home-content">
 		<div class="home-actions">
-			<a class="game-button" href="/jogar">{language === 'pt' ? 'Jogar' : 'Play'}</a>
+			<a class="game-button" href="/jogar" data-sveltekit-reload
+				>{language === 'pt' ? 'Jogar' : 'Play'}</a
+			>
 			<a class="game-button" href="/sobre">{language === 'pt' ? 'Sobre' : 'More'}</a>
 		</div>
 	</section>

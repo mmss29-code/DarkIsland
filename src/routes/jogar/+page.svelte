@@ -14,7 +14,6 @@
 	import BattleScreen from './components/BattleScreen.svelte';
 	import BoatScreen from './components/BoatScreen.svelte';
 	import MapScreen from './components/MapScreen.svelte';
-	import RelicsScreen from './components/RelicsScreen.svelte';
 	import ResultScreen from './components/ResultScreen.svelte';
 	import ShopScreen from './components/ShopScreen.svelte';
 	import StoryScreen from './components/StoryScreen.svelte';
@@ -42,10 +41,9 @@
 	} from './utils';
 
 	// Estado do jogo: Variáveis que representam o estado atual do jogo, incluindo tela ativa, fase selecionada, saúde do jogador e inimigo, idioma, mensagens de batalha e progresso do jogador.
-	let screen: 'story' | 'map' | 'battle' | 'store' | 'relics' | 'boat' | 'result' = 'story';
+	let screen: 'story' | 'map' | 'battle' | 'store' | 'boat' | 'result' = 'story';
 	let selectedPhase = 1;
 	let unlockedPhase = 1;
-	let completedPhase = 0;
 	let phaseIntro = false;
 	let journeyStarting = false;
 	let resultType: 'victory' | 'loss' | null = null;
@@ -64,12 +62,6 @@
 	let rewardedEncounters = new Set<string>();
 	let rewardedPhases = new Set<number>();
 	let collectedRelics = new Set<number>();
-	let altarSlots: (number | null)[] = [null, null, null, null];
-	let selectedAltarRelic: number | null = null;
-	let relicActivationStarted = false;
-	let relicActivationComplete = false;
-	let phaseFiveJustUnlocked = false;
-	let altarMessage = '';
 	let boatSlots: (number | null)[] = [null, null, null, null];
 	let boatActivation = false;
 	let boatPuzzleCompleted = false;
@@ -134,7 +126,6 @@
 		localStorage.setItem('dark-island-language', nextLanguage);
 		feedbackMessage = '';
 		shopNotice = '';
-		altarMessage = '';
 		boatMessage = '';
 		if (feedbackTimer) clearTimeout(feedbackTimer);
 		if (shopNoticeTimer) clearTimeout(shopNoticeTimer);
@@ -164,7 +155,7 @@
 	// Converte os ataques usados em sequência em uma combo conhecida.
 	// Combos incompletos continuam acumulando até o limite de três passos;
 	// uma combinação válida aplica seu multiplicador e reinicia o tempo de espera.
-	function registerComboStep(attackId: string): { multiplier: number; name: string } {
+	function registerComboStep(attackId: string): number {
 		const nextSequence = [...comboSequence, attackId].slice(-3);
 		const exactCombo = selectedCombos.find(
 			(combo) =>
@@ -188,7 +179,7 @@
 			comboName = exactCombo.name;
 			comboFx = true;
 			setTimeout(() => (comboFx = false), 850);
-			return { multiplier: exactCombo.level === 'advanced' ? 1.45 : 1.25, name: exactCombo.name };
+			return exactCombo.level === 'advanced' ? 1.45 : 1.25;
 		}
 		comboSequence = selectedCombos.some((combo) =>
 			nextSequence.every((id, index) => combo.attackIds[index] === id)
@@ -206,7 +197,7 @@
 		} else {
 			comboResetTimer = null;
 		}
-		return { multiplier: 1, name: '' };
+		return 1;
 	}
 
 	// Calcula o nível de dificuldade atual com base na fase, no número de inimigos derrotados e no número de fases concluídas.
@@ -230,7 +221,7 @@
 	}
 
 	// Calcula a saúde máxima do inimigo com base na fase e no nível de dificuldade.
-	function enemyMaxHp(phase: number, index = enemyIndex) {
+	function enemyMaxHp(phase: number) {
 		return enemyMaxHpUtil(phase, getDifficultyLevel(phase));
 	}
 
@@ -294,7 +285,7 @@
 		enemyIndex = 0;
 		const maxHealth = getPlayerMaxHp(phase);
 		playerHp = resetHealth ? maxHealth : Math.min(playerHp, maxHealth);
-		enemyHp = enemyMaxHp(phase, 0);
+		enemyHp = enemyMaxHp(phase);
 		battleMessageKey = 'choose';
 		enemyAttackDamage = 0;
 		healAmount = 0;
@@ -333,7 +324,6 @@
 		journeyStarting = true;
 		setTimeout(() => {
 			if (phaseToStart === 5) {
-				phaseFiveJustUnlocked = false;
 				screen = 'boat';
 				phaseIntro = true;
 				setTimeout(() => {
@@ -371,7 +361,7 @@
 			return;
 		if (!canUseAttack(attackToUse)) return;
 		comboFollowupFx = comboSequence.length > 0;
-		const combo = registerComboStep(attackToUse.id);
+		const comboMultiplier = registerComboStep(attackToUse.id);
 		actionAnimating = true;
 		playerAttackFx = true;
 		activeAttack = attackToUse;
@@ -411,7 +401,7 @@
 		const rawDamage =
 			(attackToUse.damage + damageBonus) *
 			playerPower *
-			combo.multiplier *
+			comboMultiplier *
 			rangeMultiplier *
 			criticalMultiplier *
 			phaseDamageIncrease;
@@ -431,7 +421,7 @@
 			setTimeout(
 				() => {
 					enemyIndex += 1;
-					enemyHp = enemyMaxHp(phase, enemyIndex);
+					enemyHp = enemyMaxHp(phase);
 					battleMessageKey = 'victory';
 					enemyDefeatedFx = false;
 				},
@@ -517,7 +507,6 @@
 	//finaliza a fase atual, recompensando o jogador com pontos e desbloqueando a próxima fase.
 	function completePhase(messages: string[], defeatedEnemyPoints = 0) {
 		const previousLevel = getDifficultyLevel(selectedPhase);
-		completedPhase = selectedPhase;
 		let phaseBonus = 0;
 		if (!rewardedPhases.has(selectedPhase)) {
 			phaseBonus = 150 + selectedPhase * 50;
@@ -537,7 +526,6 @@
 		setTimeout(() => {
 			finisherActive = false;
 			if (selectedPhase === 4) {
-				phaseFiveJustUnlocked = false;
 				screen = 'boat';
 				phaseIntro = true;
 				setTimeout(() => {
@@ -547,18 +535,6 @@
 				screen = 'store';
 			}
 		}, 3000);
-	}
-
-	// Avança da tela de evento de relíquia para a loja, se o jogador tiver completado a ativação do altar.
-	function continueFromRelicEvent() {
-		if (screen !== 'relics' || !relicActivationComplete) return;
-		screen = 'store';
-		shopNotice = '';
-	}
-
-	// Calcula o preço de um item da loja com base em seu nível de compra atual.
-	function shopItemPrice(item: ShopItem, purchasedLevels = shopPurchasedLevels) {
-		return item.basePrice;
 	}
 
 	// Verifica se o jogador pode comprar um item da loja, considerando pontuação, limite de inventário e nível máximo.
@@ -571,20 +547,14 @@
 	) {
 		const atMaxLevel = item.maxLevel !== null && purchasedLevels[item.id] >= item.maxLevel;
 		const inventoryFull = item.effect.type === 'healing' && inventoryCount >= MAX_HEALING_ITEMS;
-		return (
-			!isPurchaseLocked &&
-			currentScore >= shopItemPrice(item, purchasedLevels) &&
-			!atMaxLevel &&
-			!inventoryFull
-		);
+		return !isPurchaseLocked && currentScore >= item.basePrice && !atMaxLevel && !inventoryFull;
 	}
 
 	// Executa a compra de um item da loja, atualizando pontuação, inventário e atributos do jogador, e exibindo mensagens de sucesso ou erro.
 	function buyShopItem(item: ShopItem) {
 		if (screen !== 'store' || !canBuyShopItem(item)) return;
-		const price = shopItemPrice(item);
 		purchaseLock = true;
-		score -= price;
+		score -= item.basePrice;
 		shopPurchasedLevels = { ...shopPurchasedLevels, [item.id]: shopPurchasedLevels[item.id] + 1 };
 		switch (item.effect.type) {
 			case 'healing':
@@ -623,7 +593,7 @@
 		}, 420);
 	}
 
-	// Avança da tela de loja para a próxima fase, se o jogador tiver completado a ativação do altar.
+	// Avança da tela de loja para a próxima fase.
 	function continueFromShop() {
 		if (screen !== 'store' || purchaseLock) return;
 		shopNotice = '';
@@ -644,44 +614,6 @@
 				showFeedback([t.difficultyIncreased(nextLevel, t.difficultyNames[nextLevel - 1])]);
 			}
 		}, 1700);
-	}
-
-	// Funções auxiliares para o evento de relíquia e o quebra-cabeça do barco.
-	function selectAltarRelic(relicIndex: number) {
-		if (
-			relicActivationStarted ||
-			altarSlots.includes(relicIndex) ||
-			!collectedRelics.has(relicIndex)
-		)
-			return;
-		selectedAltarRelic = relicIndex;
-		altarMessage = '';
-	}
-
-	// Coloca a relíquia selecionada no slot do altar, verificando se a posição está correta.
-	function placeAltarRelic(slotIndex: number) {
-		if (relicActivationStarted || selectedAltarRelic === null || altarSlots[slotIndex] !== null)
-			return;
-		if (selectedAltarRelic !== slotIndex) {
-			altarMessage = t.wrongRelicSocket;
-			return;
-		}
-		// Os espaços do altar representam posições fixas; só quando todos
-		// estiverem ocupados corretamente começa a sequência de ativação.
-		const nextSlots = [...altarSlots];
-		nextSlots[slotIndex] = selectedAltarRelic;
-		altarSlots = nextSlots;
-		selectedAltarRelic = null;
-		altarMessage = '';
-		if (nextSlots.every((relic) => relic !== null)) {
-			relicActivationStarted = true;
-			altarMessage = t.relicActivation;
-			setTimeout(() => {
-				relicActivationComplete = true;
-				unlockedPhase = Math.max(unlockedPhase, 5);
-				phaseFiveJustUnlocked = true;
-			}, 2800);
-		}
 	}
 
 	// Coloca a relíquia selecionada no slot do barco, verificando se a posição está correta.
@@ -711,7 +643,7 @@
 		}
 	}
 
-	// Confirmação de abandono: aberta pelo botão "Voltar para o mapa" da batalha, loja, altar e barco.
+	// Confirmação de abandono: aberta pelo botão "Voltar para o mapa" da batalha, loja e barco.
 	let abandonConfirmOpen = false;
 
 	function requestAbandon() {
@@ -743,10 +675,8 @@
 
 	// Reinicia toda a jornada, incluindo fases, pontuação, inventário e atributos do jogador.
 	function resetJourney() {
-		screen = 'story';
 		selectedPhase = 1;
 		unlockedPhase = 1;
-		completedPhase = 0;
 		resultType = null;
 		score = 0;
 		healingItems = 0;
@@ -755,12 +685,6 @@
 		rewardedEncounters = new Set();
 		rewardedPhases = new Set();
 		collectedRelics = new Set();
-		altarSlots = [null, null, null, null];
-		selectedAltarRelic = null;
-		relicActivationStarted = false;
-		relicActivationComplete = false;
-		phaseFiveJustUnlocked = false;
-		altarMessage = '';
 		boatSlots = [null, null, null, null];
 		boatActivation = false;
 		boatPuzzleCompleted = false;
@@ -832,7 +756,6 @@
 			{rewardedPhases}
 			{collectedRelics}
 			{boatPuzzleCompleted}
-			{phaseFiveJustUnlocked}
 			{journeyStarting}
 			{difficultyLevel}
 			{difficultyName}
@@ -902,25 +825,9 @@
 			{shopNotice}
 			{shopScoreAnimating}
 			{purchaseLock}
-			{shopItemPrice}
 			{canBuyShopItem}
 			{buyShopItem}
 			{continueFromShop}
-		/>
-	{:else if screen === 'relics'}
-		<!-- Evento de relíquias: seleção e encaixe correto nos sockets do altar. -->
-		<RelicsScreen
-			{t}
-			{language}
-			{altarSlots}
-			{selectedAltarRelic}
-			{altarMessage}
-			{collectedRelics}
-			{relicActivationStarted}
-			{relicActivationComplete}
-			{selectAltarRelic}
-			{placeAltarRelic}
-			{continueFromRelicEvent}
 		/>
 	{:else if screen === 'boat'}
 		<!-- Quebra-cabeça final do barco e sequência de ativação da embarcação. -->
@@ -942,21 +849,18 @@
 			{language}
 			{resultType}
 			{boatPuzzleCompleted}
-			{completedPhase}
 			{score}
 			{restartToMap}
 			{returnToMap}
 		/>
 	{/if}
-	{#if screen === 'store' || screen === 'relics' || screen === 'boat'}
-		<!-- Botão "Voltar para o mapa" na loja, no altar da Fase 4 e no barco da Fase 5. -->
+	{#if screen === 'store' || screen === 'boat'}
+		<!-- Botão "Voltar para o mapa" na loja e no barco da Fase 5. -->
 		<button
 			class="battle-back-map"
 			disabled={screen === 'store'
 				? purchaseLock
-				: screen === 'relics'
-					? relicActivationStarted && !relicActivationComplete
-					: phaseIntro || boatActivation || boatPuzzleCompleted}
+				: phaseIntro || boatActivation || boatPuzzleCompleted}
 			on:click={requestAbandon}>{t.backToMapButton}</button
 		>
 	{/if}

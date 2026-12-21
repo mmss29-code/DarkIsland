@@ -7,7 +7,7 @@
 	export let language: 'pt' | 'en';
 	export let selectedPhase: number, unlockedPhase: number;
 	export let rewardedPhases: Set<number>, collectedRelics: Set<number>;
-	export let boatPuzzleCompleted: boolean, phaseFiveJustUnlocked: boolean, journeyStarting: boolean;
+	export let boatPuzzleCompleted: boolean, journeyStarting: boolean;
 	export let difficultyLevel: number, difficultyName: string;
 	export let selectPhase: (phase: number) => void, startJourney: () => void;
 
@@ -53,7 +53,6 @@
 					class:locked={!phaseUnlocked}
 					class:unlocked={phaseUnlocked}
 					class:completed={isPhaseCompleted(phase, rewardedPhases, boatPuzzleCompleted)}
-					class:newly-unlocked={phase === 5 && phaseFiveJustUnlocked}
 					style={`left:${position.left}; top:${position.top};`}
 					on:click={() => selectPhase(phase)}
 					aria-pressed={selectedPhase === phase}
@@ -73,11 +72,6 @@
 	</div>
 	<aside class="journey-panel">
 		<div class="journey-card">
-			{#if phaseFiveJustUnlocked}
-				<p class="phase-unlock-notice" role="status" aria-live="polite">
-					{t.phaseUnlockedNotice(5, t.boatTitle)}
-				</p>
-			{/if}
 			<p class="eyebrow">{t.selectedPhase}</p>
 			<div
 				class={`phase-preview phase-preview-${selectedPhase}`}

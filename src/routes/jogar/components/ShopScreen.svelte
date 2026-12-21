@@ -10,10 +10,6 @@
 	export let selectedPhase: number, score: number, healingItems: number;
 	export let shopPurchasedLevels: Record<ShopItemId, number>, lastPurchasedItem: ShopItemId | null;
 	export let shopNotice: string, shopScoreAnimating: boolean, purchaseLock: boolean;
-	export let shopItemPrice: (
-		item: ShopItem,
-		purchasedLevels?: Record<ShopItemId, number>
-	) => number;
 	export let canBuyShopItem: (
 		item: ShopItem,
 		currentScore?: number,
@@ -54,8 +50,7 @@
 			return translationsForLanguage.inventoryFull;
 		if (item.maxLevel !== null && purchasedLevels[item.id] >= item.maxLevel)
 			return translationsForLanguage.maxUpgrades;
-		if (currentScore < shopItemPrice(item, purchasedLevels))
-			return translationsForLanguage.insufficientFunds;
+		if (currentScore < item.basePrice) return translationsForLanguage.insufficientFunds;
 		return '';
 	}
 </script>
@@ -84,7 +79,6 @@
 				<h2>{t.shopCategories[category]}</h2>
 				<div class="shop-grid">
 					{#each shopItems.filter((item) => item.category === category) as item (item.id)}
-						{@const itemPrice = shopItemPrice(item, shopPurchasedLevels)}
 						{@const availability = shopItemAvailability(
 							item,
 							score,
@@ -110,7 +104,7 @@
 										t
 									)}</span
 								>
-								<strong>{itemPrice} {t.score}</strong>
+								<strong>{item.basePrice} {t.score}</strong>
 							</div>
 							{#if item.maxLevel !== null}
 								<div
@@ -145,7 +139,7 @@
 								)}
 								on:click={() => buyShopItem(item)}
 							>
-								{t.buy} · {itemPrice}
+								{t.buy} · {item.basePrice}
 							</button>
 						</article>
 					{/each}

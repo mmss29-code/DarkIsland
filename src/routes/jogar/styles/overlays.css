@@ -21,7 +21,7 @@
 	background: repeating-conic-gradient(from 0deg, transparent 0 10deg, rgba(255, 255, 255, 0.12) 11deg 12deg, transparent 13deg 24deg);
 	animation: finisher-rays 18s linear infinite;
 }
-.finisher-sigil, .phase-overlay.mini-boss-clear::before {
+.finisher-sigil {
 	position: absolute;
 	width: clamp(220px, 40vw, 480px);
 	aspect-ratio: 1;
@@ -67,26 +67,11 @@
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 }
-.finisher-electricity, .finisher-energy, .finisher-fire, .finisher-ice, .finisher-magic {
-	background: rgba(8, 7, 22, 0.72);
-}
 .finisher-fire .finisher-sigil {
 	border-color: #ffc18c;
 	box-shadow: 0 0 70px rgba(255, 84, 25, 0.75), inset 0 0 55px rgba(255, 139, 47, 0.45);
 }
 .finisher-fire .finisher-particles span { color: #ff7a36; }
-.finisher-electricity .finisher-sigil {
-	border-color: #fff59a;
-	box-shadow: 0 0 70px rgba(255, 239, 67, 0.7), inset 0 0 55px rgba(67, 205, 255, 0.45);
-}
-.finisher-electricity .finisher-particles span { color: #fff95c; }
-.finisher-ice .finisher-sigil {
-	border-color: #bdffff;
-	box-shadow: 0 0 70px rgba(78, 225, 255, 0.72), inset 0 0 55px rgba(175, 250, 255, 0.45);
-}
-.finisher-ice .finisher-particles span { color: #71eaff; }
-.finisher-energy .finisher-particles span { color: #ec70ff; }
-.finisher-magic .finisher-particles span { color: #b188ff; }
 .battle.finisher-active .fighter { animation-duration: 2.4s !important; }
 .battle.finisher-active .character-art { animation: finisher-slow 2s ease-in-out both; }
 .phase-overlay {
@@ -108,14 +93,6 @@
 	-webkit-backdrop-filter: blur(8px);
 	animation: phase-intro-reveal 1.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-.phase-intro-caption, .phase-intro-kicker, .reward-notice > span {
-	color: #d5c9ff;
-	font-size: 0.72rem;
-	font-weight: 800;
-	letter-spacing: 0.2em;
-	text-transform: uppercase;
-}
-.phase-intro-kicker { margin: 0 0 0.8rem; animation: phase-title-rise 0.55s 0.12s both; }
 .phase-intro .phase-icon {
 	animation: phase-icon-reveal 0.72s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -127,21 +104,6 @@
 	font-size: clamp(1.3rem, 4vw, 2.1rem);
 	text-shadow: 0 0 24px rgba(185, 166, 255, 0.72);
 	animation: phase-title-rise 0.65s 0.4s both;
-}
-.phase-intro-caption { animation: phase-title-rise 0.65s 0.54s both; }
-.phase-overlay.mini-boss-clear {
-	background: radial-gradient(circle at center, rgba(80, 53, 127, 0.94), rgba(3, 3, 12, 0.96) 68%);
-}
-.phase-overlay.mini-boss-clear::before {
-	content: '';
-	left: 50%;
-	top: 34%;
-	width: clamp(180px, 32vw, 360px);
-	border: 2px solid rgba(226, 194, 255, 0.78);
-	box-shadow: 0 0 42px rgba(188, 119, 255, 0.66), inset 0 0 35px rgba(188, 119, 255, 0.3);
-	transform: translate(-50%, -50%) scale(0.3);
-	animation: boss-ring 0.85s ease-out forwards;
-	pointer-events: none;
 }
 .phase-icon {
 	width: 130px;
@@ -156,14 +118,6 @@
 	box-shadow: 0 0 40px #8d75dc;
 }
 .phase-overlay h2 { font-size: 2.2rem; margin: 0.8rem 0 0; }
-.boss-clear-label {
-	margin: 0.65rem 0 0;
-	color: #f1dd9b;
-	font-weight: 800;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	text-shadow: 0 0 14px rgba(243, 192, 104, 0.55);
-}
 .defeat-overlay {
 	position: absolute;
 	inset: 0;
@@ -186,7 +140,7 @@
 .defeat-overlay p { max-width: 32rem; color: #f4dce1; }
 .result-box { position: relative; isolation: isolate; }
 .result-score { margin: 1rem 0; color: #d5c9ff; font-size: 1.05rem; }
-.result-score strong, .reward-notice > strong {
+.result-score strong {
 	color: #f1dd9b;
 	font-family: Cinzel, serif;
 	font-size: 1.35rem;
@@ -212,26 +166,6 @@
 .player-defeat .result-burst {
 	background: radial-gradient(circle at 50% 20%, rgba(255, 53, 91, 0.22), transparent 58%);
 }
-.reward-notice {
-	width: min(420px, 82vw);
-	display: grid;
-	gap: 0.4rem;
-	margin-top: 1.1rem;
-	padding: 1rem 1.2rem;
-	border: 1px solid rgba(210, 199, 255, 0.3);
-	border-radius: 10px;
-	background: rgba(81, 71, 140, 0.18);
-	text-align: center;
-}
-.reward-notice > span {
-	color: #c9c5df;
-	font-size: 0.68rem;
-	font-weight: 700;
-	letter-spacing: 0.16em;
-}
-.reward-notice > strong { font-size: 1.1rem; }
-.reward-notice > p { margin: 0; color: #e7e4f6; font-size: 0.85rem; line-height: 1.5; }
-.result-box .reward-notice { margin: 1.4rem auto; }
 
 /* Confirmação de abandono do jogo (botão "Voltar para o mapa"). */
 .abandon-confirm-backdrop {
