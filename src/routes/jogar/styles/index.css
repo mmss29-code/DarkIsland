@@ -1,0 +1,13 @@
+/* A ordem das importações define a prioridade das regras: não reordenar. */
+@import './animations.css';
+@import './base.css';
+@import './map.css';
+@import './battle-layout.css';
+@import './fighters.css';
+@import './battle-hud.css';
+@import './battle-effects.css';
+@import './overlays.css';
+@import './shop.css';
+@import './relics.css';
+@import './boat.css';
+@import './responsive.css';

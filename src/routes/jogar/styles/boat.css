@@ -1,0 +1,132 @@
+.cabin-illustration {
+	width: min(820px, 100%);
+	height: clamp(180px, 30vw, 260px);
+	margin: 0 auto 1rem;
+	overflow: hidden;
+	border: 1px solid rgba(226, 192, 145, 0.24);
+	border-radius: 16px;
+	background: radial-gradient(ellipse at 50% 70%, rgba(105, 145, 176, 0.3), transparent 35%), linear-gradient(180deg, #121a2a, #10101e);
+	box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.5);
+}
+.cabin-illustration svg { width: 100%; height: 100%; }
+.boat-compartments, .boat-puzzle { position: absolute; inset: 0; }
+.boat-compartments .boat-compartment:nth-child(1) { left: 12%; top: 62%; }
+.boat-compartments .boat-compartment:nth-child(2) { left: 48%; top: 32%; }
+.boat-compartments .boat-compartment:nth-child(3) { left: 60%; top: 66%; }
+.boat-compartments .boat-compartment:nth-child(4) { left: 82%; top: 49%; }
+.boat-compartment {
+	min-width: 0;
+	min-height: 88px;
+	display: grid;
+	align-content: center;
+	justify-items: center;
+	gap: 0.2rem;
+	padding: 0.5rem;
+	border: 1px solid rgba(223, 185, 131, 0.4);
+	border-radius: 12px;
+	color: #f4e5cf;
+	background: linear-gradient(145deg, rgba(83, 60, 45, 0.76), rgba(24, 22, 32, 0.92));
+	text-align: center;
+	transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.boat-compartments .boat-compartment {
+	position: absolute;
+	width: clamp(150px, 18vw, 220px);
+	min-height: 72px;
+	transform: translate(-50%, -50%);
+	background: rgba(18, 18, 34, 0.78);
+}
+.boat-compartments .boat-compartment:not(:disabled):hover {
+	transform: translate(-50%, -50%) translateY(-3px);
+}
+.boat-compartment:not(:disabled) { cursor: pointer; }
+.boat-compartment:not(:disabled):hover { transform: translateY(-3px); border-color: #f3cb8b; }
+.boat-compartment > span { color: #f6d692; font-size: 1.35rem; }
+.boat-compartment strong { font-size: 0.75rem; }
+.boat-compartment small { color: #cbb9a7; font-size: 0.64rem; }
+.boat-compartment.filled {
+	border-color: #91e4f7;
+	background: linear-gradient(145deg, rgba(32, 97, 111, 0.8), rgba(18, 30, 44, 0.95));
+	box-shadow: 0 0 18px rgba(87, 221, 242, 0.24);
+	animation: socket-lock 0.42s ease-out;
+}
+.boat-compartment.charged { animation: socket-charge 1s ease-in-out infinite alternate; }
+.boat-relic-inventory { margin-top: 0.85rem; }
+.boat-stage {
+	position: relative;
+	width: min(1400px, 96vw);
+	height: min(78vh, 820px);
+	min-height: 520px;
+	padding: 0;
+	border: 0;
+	background: 0 0;
+	box-shadow: none;
+	overflow: hidden;
+}
+.boat-relic-display, .boat-stage .event-feedback {
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+}
+.boat-stage .event-feedback {
+	z-index: 8;
+	top: 3.8rem;
+	bottom: auto;
+	width: max-content;
+	max-width: 90%;
+	margin: 0;
+	padding: 0.55rem 0.85rem;
+	border-radius: 8px;
+	background: rgba(8, 8, 20, 0.88);
+	text-align: center;
+}
+.boat-relic-display {
+	z-index: 4;
+	bottom: 2.2rem;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(100px, 1fr));
+	gap: 0.45rem;
+	width: min(760px, 92%);
+}
+.boat-relic-display div {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.45rem 0.55rem;
+	border: 1px solid rgba(243, 203, 139, 0.55);
+	border-radius: 8px;
+	color: #fff4db;
+	background: rgba(12, 12, 28, 0.88);
+	font-size: 0.68rem;
+}
+.boat-relic-display div.installed { opacity: 0.45; }
+.boat-relic-display span { color: #f6d692; font-size: 1rem; }
+.boat-stage.boat-awakening { overflow: hidden; }
+.escape-animation {
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	display: grid;
+	align-content: center;
+	justify-items: center;
+	gap: 0.6rem;
+	padding: 1rem;
+	border-radius: inherit;
+	background: radial-gradient(ellipse at 50% 55%, rgba(40, 117, 155, 0.9), rgba(7, 10, 27, 0.97) 72%);
+	text-align: center;
+	animation: escape-reveal 0.6s ease-out both;
+}
+.escape-animation svg {
+	width: min(240px, 45vw);
+	filter: drop-shadow(0 0 22px rgba(132, 228, 255, 0.7));
+	animation: ship-depart 3.2s ease-in-out both;
+}
+.escape-animation strong {
+	color: #fff1b7;
+	font-family: Cinzel, serif;
+	font-size: clamp(1.2rem, 4vw, 2rem);
+}
+.escape-animation p { margin: 0; color: #ccefff; }
+.continue-phase { min-width: min(280px, 82vw); margin-top: 1rem; }
+.result-actions { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; }

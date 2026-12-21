@@ -1,0 +1,7 @@
+# Package Managers
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# CSS compacto (uma regra curta por linha)
+src/routes/**/*.css

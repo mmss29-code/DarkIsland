@@ -1,0 +1,293 @@
+/* Map and journey */
+.map-layout {
+	width: 98vw;
+	height: calc(100vh - 5rem);
+	display: grid;
+	grid-template-columns: minmax(0, 3.15fr) minmax(220px, 0.85fr);
+	gap: 1rem;
+	align-items: stretch;
+	will-change: opacity, transform, filter;
+}
+.map-layout.journey-exiting { pointer-events: none; animation: journey-exit 0.42s ease-in both; }
+.journey-panel, .map-panel { border: 0; background: 0 0; border-radius: 0; }
+.map-panel { min-width: 0; padding: 0; display: flex; flex-direction: column; }
+.journey-panel { padding: 1.5rem 1.1rem; }
+.island-map {
+	width: 100%;
+	height: 100%;
+	margin: auto;
+	position: relative;
+	overflow: hidden;
+	border: 0;
+	border-radius: 0;
+	filter: none;
+}
+.island-map img { width: 100%; height: 100%; object-fit: fill; }
+.map-matrix {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+.map-point {
+	position: absolute;
+	transform: translate(-50%, -50%);
+	width: 43px;
+	height: 43px;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	border: 2px solid #fff;
+	color: #fff;
+	background: #5d41a5;
+	font-weight: 700;
+	cursor: pointer;
+	box-shadow: 0 0 16px #927ad8, 0 3px 8px #05050b;
+	z-index: 2;
+	transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.map-point:hover {
+	transform: translate(-50%, -50%) scale(1.13);
+	box-shadow: 0 0 24px #c7b5ff, 0 3px 8px #05050b;
+}
+.map-point:focus-visible { outline: 3px solid #ffe69a; outline-offset: 3px; }
+.map-point > span { line-height: 1; }
+.map-point.selected {
+	transform: translate(-50%, -50%) scale(1.12);
+	background: #b9b5ca;
+	color: #151129;
+}
+.map-point.locked {
+	background: #181722;
+	color: #aaa;
+	border-color: #aaa;
+	box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+}
+.map-point.locked.selected { border-color: #f0dc9a; color: #fff; background: #302b41; }
+.map-point.unlocked {
+	border-color: #d5ffe6;
+	box-shadow: 0 0 16px rgba(96, 255, 177, 0.58), 0 3px 8px #05050b;
+}
+.map-point.newly-unlocked { animation: phase-unlocked-pulse 1.25s ease-in-out infinite; }
+.map-point-lock {
+	position: absolute;
+	right: -5px;
+	top: -5px;
+	width: 17px;
+	height: 18px;
+	padding: 2px;
+	overflow: visible;
+	fill: #ded9ed;
+	stroke: #171421;
+	stroke-width: 1.6;
+}
+.map-point.completed { background: #45a58b; }
+.journey-panel {
+	align-self: stretch;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+.journey-card {
+	width: 100%;
+	max-width: 360px;
+	margin: auto;
+	padding: clamp(1.2rem, 2vw, 1.8rem);
+	border: 1px solid rgba(226, 224, 255, 0.2);
+	border-radius: 16px;
+	background: linear-gradient(150deg, rgba(31, 29, 67, 0.94), rgba(10, 9, 29, 0.92));
+	box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32), inset 0 1px rgba(255, 255, 255, 0.06);
+	backdrop-filter: blur(12px);
+}
+.journey-card .eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	margin: 0 0 1.15rem;
+	font-size: 0.68rem;
+	letter-spacing: 0.16em;
+}
+.journey-card .eyebrow::after {
+	content: '';
+	height: 1px;
+	flex: 1;
+	background: linear-gradient(90deg, rgba(170, 164, 211, 0.5), transparent);
+}
+.phase-preview {
+	position: relative;
+	height: 92px;
+	display: flex;
+	align-items: flex-end;
+	padding: 0.55rem 0.7rem;
+	margin: -0.5rem 0 1rem;
+	overflow: hidden;
+	border: 1px solid rgba(226, 224, 255, 0.25);
+	border-radius: 10px;
+	background-color: #10172a;
+	background-image: linear-gradient(0deg, rgba(4, 6, 16, 0.82), transparent 80%), url(/images/mapa.jpeg);
+	background-size: cover, 250%auto;
+	background-position: center, 50% 50%;
+	box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.4);
+	transition: filter 0.25s, border-color 0.25s;
+}
+.phase-preview > span {
+	position: relative;
+	z-index: 1;
+	color: #fff;
+	font-size: 0.7rem;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	text-shadow: 0 1px 5px #000;
+}
+.phase-preview-1 { background-position: center, 7% 84%; }
+.phase-preview-2 { background-position: center, 60% 83%; }
+.phase-preview-3 { background-position: center, 24% 16%; }
+.phase-preview-4 { background-position: center, 88% 12%; }
+.phase-preview-5 { background-position: center, 93% 51%; }
+.phase-preview.preview-locked { filter: grayscale(0.72) brightness(0.76); }
+.phase-preview-lock {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 30px;
+	height: 34px;
+	transform: translate(-50%, -50%);
+	fill: rgba(20, 19, 33, 0.88);
+	stroke: #eee5ca;
+	stroke-width: 2.5;
+	filter: drop-shadow(0 3px 5px #000);
+}
+.phase-unlock-notice {
+	margin: 0 0 0.85rem;
+	padding: 0.55rem 0.65rem;
+	border: 1px solid rgba(142, 255, 189, 0.5);
+	border-radius: 8px;
+	color: #d5ffe6;
+	background: rgba(43, 117, 77, 0.24);
+	font-size: 0.75rem;
+	font-weight: 800;
+	line-height: 1.4;
+	animation: unlock-notice-enter 0.35s ease-out both;
+}
+.phase-heading { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.2rem; }
+.phase-number {
+	flex: 0 0 48px;
+	width: 48px;
+	height: 48px;
+	display: grid;
+	place-items: center;
+	border: 1px solid rgba(220, 213, 255, 0.62);
+	border-radius: 50%;
+	color: #fff;
+	background: radial-gradient(circle at 35% 30%, #8273c5, #40356f);
+	box-shadow: 0 0 20px rgba(122, 103, 194, 0.35);
+	font-family: Cinzel, serif;
+	font-size: 1.35rem;
+}
+.phase-heading h2 { margin: 0; font-size: clamp(1.25rem, 1.8vw, 1.65rem); line-height: 1.2; }
+.difficulty-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0.9rem 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+	color: #c9c5df;
+	font-size: 0.88rem;
+}
+.difficulty-value {
+	padding: 0.35rem 0.65rem;
+	border: 1px solid rgba(205, 194, 255, 0.28);
+	border-radius: 999px;
+	color: #f3efff;
+	background: rgba(113, 99, 184, 0.2);
+}
+.phase-availability {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	margin: 0.8rem 0;
+	padding: 0.55rem 0.7rem;
+	border: 1px solid rgba(240, 185, 173, 0.34);
+	border-radius: 8px;
+	color: #f3c4b8;
+	background: rgba(123, 48, 54, 0.17);
+	font-size: 0.76rem;
+}
+.phase-availability.available {
+	border-color: rgba(141, 236, 190, 0.34);
+	color: #c8f5d9;
+	background: rgba(47, 111, 83, 0.18);
+}
+.phase-availability.completed {
+	border-color: rgba(141, 236, 190, 0.58);
+	background: rgba(47, 111, 83, 0.28);
+}
+.phase-requirement-summary { margin: 0.6rem 0; color: #c8c3dc; font-size: 0.78rem; }
+.phase-requirements {
+	margin: 0.7rem 0;
+	padding: 0.7rem;
+	border: 1px solid rgba(226, 224, 255, 0.14);
+	border-radius: 9px;
+	background: rgba(255, 255, 255, 0.035);
+}
+.phase-requirements h3 {
+	margin: 0 0 0.55rem;
+	color: #e4ddfa;
+	font-size: 0.72rem;
+	letter-spacing: 0.04em;
+}
+.phase-requirements ul { display: grid; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+.phase-requirements li {
+	display: grid;
+	grid-template-columns: 18px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0.4rem;
+	color: #dfdbea;
+	font-size: 0.69rem;
+	line-height: 1.3;
+}
+.requirement-icon {
+	width: 17px;
+	height: 17px;
+	display: grid;
+	place-items: center;
+	color: #f3cf96;
+	font-size: 0.78rem;
+}
+.requirement-icon.requirement-event, .requirement-icon.requirement-relic { color: #ceb5ff; }
+.requirement-complete .requirement-icon { color: #8ce4ad; font-weight: 900; }
+.requirement-label { min-width: 0; }
+.phase-requirements li strong { color: #f0bcb2; font-size: 0.6rem; text-align: right; }
+.phase-requirements li.requirement-complete strong { color: #a5e8bd; }
+.phase-lock-explanation { margin: 0.65rem 0; color: #f1c0b9; font-size: 0.7rem; line-height: 1.4; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.18em; color: #aaa4d3; font-size: 0.75rem; }
+.journey-panel .primary {
+	width: 100%;
+	min-height: 48px;
+	margin: 1.2rem 0 0.65rem;
+	font-weight: 700;
+}
+.start-journey { transform-origin: center; }
+.start-journey.starting { animation: journey-button-press 0.42s ease-in both; }
+.home-link {
+	min-height: 44px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	border: 1px solid rgba(226, 224, 255, 0.2);
+	border-radius: 5px;
+	color: #e7e4f6;
+	background: rgba(255, 255, 255, 0.04);
+	text-decoration: none;
+	transition: background 0.2s, border-color 0.2s;
+}
+.home-link:hover { border-color: rgba(226, 224, 255, 0.5); background: rgba(255, 255, 255, 0.1); }
+.battle, .battle-back-map { border: 1px solid rgba(255, 255, 255, 0.7); }
